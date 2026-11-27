@@ -1,6 +1,6 @@
 # Postman demo walkthrough
 
-Import/select **Transportayo** and **Transportayo Local Template**. `baseUrl` is set to `http://localhost:3001` because port 3000 is occupied on this computer. Start the API with `npm run start:dev`.
+Import/select **Transportayo** and **Transportayo Local Template**. `baseUrl` is set to `http://localhost:3000`. Start the API with `npm run start:dev`.
 
 ## Demo accounts
 

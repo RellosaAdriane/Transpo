@@ -1,7 +1,7 @@
 name: Transportayo Local Template
 values:
 - key: baseUrl
-  value: http://localhost:3001
+  value: http://localhost:3000
 - key: token
   value: ''
 - key: driverToken
@@ -41,7 +41,7 @@ values:
 - key: rideVehicleId
   value: '1'
 variables:
-  baseUrl: http://localhost:3001
+  baseUrl: http://localhost:3000
   passengerEmail: passenger@example.test
   driverEmail: driver@example.test
   adminEmail: admin@example.test

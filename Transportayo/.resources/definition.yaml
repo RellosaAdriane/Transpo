@@ -2,7 +2,7 @@ $kind: collection
 description: Demo credentials are examples only. Register accounts first; use separate
   role tokens for driver and admin requests.
 variables:
-  baseUrl: http://localhost:3001
+  baseUrl: http://localhost:3000
   token: ''
   driverToken: ''
   adminToken: ''
