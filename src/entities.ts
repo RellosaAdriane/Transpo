@@ -43,8 +43,8 @@ export class User {
   @Column({ name: 'password_hash', select: false }) passwordHash: string;
   @Column({ type: 'enum', enum: Role, default: Role.Passenger }) role: Role;
   @Column({ default: false }) available: boolean;
-  @Column({ length: 30, nullable: true }) phone: string | null;
-  @Column({ name: 'license_number', length: 50, nullable: true, unique: true })
+  @Column({ type: 'varchar', length: 30, nullable: true }) phone: string | null;
+  @Column({ name: 'license_number', type: 'varchar', length: 50, nullable: true, unique: true })
   licenseNumber: string | null;
   @OneToMany(() => Vehicle, (vehicle) => vehicle.owner) vehicles: Vehicle[];
   @CreateDateColumn({ name: 'created_at' }) createdAt: Date;

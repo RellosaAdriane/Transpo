@@ -100,7 +100,7 @@ Import `Transportayo.postman_collection.json` and `Transportayo.postman_environm
 
 ## Tests and current verification
 
-`npm run build`, `npm test` (2 unit tests), `npm run test:e2e` (3 HTTP tests using a mocked service), and `npm run lint` passed. No MySQL server was running and no database credentials were provided, so migration execution, database-backed endpoint integration, persistence, full lifecycle, Newman/Postman execution, and SQL import were not verified. Use the Postman collection against a dedicated development database for those checks. Do not report those checks as passed until executed.
+`npm run build`, `npm test` (2 unit tests), `npm run test:e2e` (3 HTTP tests using a mocked service), and `npm run lint` passed. Startup with MySQL connected and the API docs returned HTTP 200; a protected route without a JWT returned HTTP 401. The local database already has domain tables, so migration execution and database-backed CRUD/lifecycle checks remain unverified. Use a dedicated development database for those checks. The Postman collection and SQL import were not run.
 
 ## Directory map
 

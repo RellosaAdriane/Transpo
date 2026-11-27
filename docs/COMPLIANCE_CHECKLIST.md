@@ -4,13 +4,13 @@
 |---|---|---|
 | Initial repository audit | Completed | Repository initially had README, `.gitignore`, and one commit only |
 | NestJS TypeScript app and modular routes | Implemented, build verified | `src/app.module.ts`, controllers, `npm run build` |
-| TypeORM with MySQL | Implemented, DB not verified | Entities, migration, `src/data-source.ts`; no server running |
-| JWT login, secure hashing, protected routes | Implemented, not integration verified | `src/app.service.ts`, `src/auth.ts` |
+| TypeORM with MySQL | Implemented, connection verified; schema not verified | Entities, migration, `src/data-source.ts`; local database contains four domain tables, migration not run |
+| JWT login, secure hashing, protected routes | Implemented, partially verified | Hashing/unit checks; protected profile returned 401 without token, full token flow not run |
 | DTO validation and HTTP error behavior | Implemented, not integration verified | `src/dto.ts`, global `ValidationPipe` |
 | Two complete CRUD resource modules | Implemented, DB unverified | Users and vehicles have POST/GET/PUT or PATCH/DELETE operations; linked records correctly restrict unsafe deletion |
 | Ride lifecycle and role/ownership rules | Implemented, not integration verified | Transactional acceptance and transition checks in `src/app.service.ts` |
 | At least 20 distinct API routes | Implemented | 27 method/route pairs; `docs/API_INVENTORY.md` |
-| Migration execution and database persistence | Blocked | MySQL server not running |
+| Migration execution and database persistence | Blocked / pending | Existing tables found; migration not run to avoid modifying unknown existing data |
 | SQL export | Implemented, not imported | `transportayo.sql`; schema only, no demo accounts |
 | Postman collection and environment | Implemented, not run | Root JSON files; requires role tokens and DB |
 | README, ignore rules, env template | Implemented | Root files |

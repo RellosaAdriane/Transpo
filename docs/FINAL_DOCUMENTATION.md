@@ -75,7 +75,7 @@ Ride progression: requested → accepted → in_progress → completed; cancella
 
 ## 5. Implementation and testing
 
-Source layout and setup instructions are in the root README. Build verification passed. A local MySQL server was not running, so migrations, server startup, API/database tests, concurrency tests, SQL import, and Postman execution remain unverified. `TESTING_REPORT.md` records commands and exact manual verification steps. Do not present unexecuted API cases as test results.
+Source layout and setup instructions are in the root README. Build verification and startup with a local MySQL connection passed; Swagger returned HTTP 200, and the profile route rejected a missing token with HTTP 401. The local database already contains the four domain tables, so the initial migration was not run against it. Record-backed API operations, full auth, ownership, ride/payment lifecycle, concurrency, SQL import, and Postman execution remain unverified. `TESTING_REPORT.md` records the current results and safe follow-up steps. Do not present unexecuted API cases as test results.
 
 ## 6. Conclusion and limitations
 
