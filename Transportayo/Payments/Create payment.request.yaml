@@ -1,0 +1,16 @@
+$kind: http-request
+url: '{{baseUrl}}/api/payments'
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: "{\n  \"rideId\": 1,\n  \"amount\": 250.0,\n  \"method\": \"cash\"\n}"
+scripts:
+- type: afterResponse
+  code: 'pm.test(''expected status'', () => pm.response.to.have.status(201));
+
+    pm.environment.set(''paymentId'',pm.response.json().id)'
+  language: text/javascript
+order: 1000

@@ -1,0 +1,12 @@
+$kind: collection
+description: Demo credentials are examples only. Register accounts first; use separate
+  role tokens for driver and admin requests.
+variables:
+  baseUrl: http://localhost:3001
+  token: ''
+  driverToken: ''
+  adminToken: ''
+  userId: '1'
+  vehicleId: '1'
+  rideId: '1'
+  paymentId: '1'

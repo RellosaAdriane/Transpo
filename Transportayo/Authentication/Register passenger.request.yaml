@@ -1,0 +1,17 @@
+$kind: http-request
+url: '{{baseUrl}}/api/auth/register'
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"name\": \"Demo Passenger\",\n  \"email\": \"{{passengerEmail}}\"\
+    ,\n  \"password\": \"{{demoPassword}}\",\n  \"role\": \"passenger\"\n}"
+scripts:
+- type: afterResponse
+  code: 'pm.test(''registered or already exists'', () => pm.expect(pm.response.code).to.be.oneOf([201,
+    409]));
+
+    if(pm.response.code===201) pm.environment.set(''passengerId'', pm.response.json().id);'
+  language: text/javascript
+order: 1000

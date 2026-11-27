@@ -33,15 +33,16 @@ CREATE DATABASE transportayo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 ```powershell
 npm run migration:run
+npm run seed:demo
 npm run build
 npm run start:dev
 ```
 
-The server listens on `http://localhost:3000` by default. API routes have `/api` prefix. Swagger UI is at `http://localhost:3000/api/docs`. Migrations are run explicitly; `synchronize` is disabled. To apply migrations on startup in a local environment, set `RUN_MIGRATIONS=true`.
+The server listens on `http://localhost:3000` by default (use `PORT=3001` if 3000 is occupied). API routes have `/api` prefix. Swagger UI is at the configured port. Migrations are run explicitly; `synchronize` is disabled. To apply migrations on startup in a local environment, set `RUN_MIGRATIONS=true`.
 
 ## Authentication and authorization
 
-Register using `POST /api/auth/register` with `name`, `email`, `password` (8–72 characters), optional `role` (`passenger` or `driver`), and `licenseNumber` for drivers. Administrator registration is intentionally disabled; provision admin accounts out of band. Log in at `POST /api/auth/login`, then pass `Authorization: Bearer <access_token>`. The token expires after `JWT_EXPIRES_IN` (default one hour). Password hashes are omitted from reads and responses.
+Register using `POST /api/auth/register` with `name`, `email`, `password` (8–72 characters), optional `role` (`passenger` or `driver`), and `licenseNumber` for drivers. Administrator registration is intentionally disabled; create the sample local admin using `npm run seed:demo`. Log in at `POST /api/auth/login`, then pass `Authorization: Bearer <access_token>`. The token expires after `JWT_EXPIRES_IN` (default one hour). Password hashes are omitted from reads and responses.
 
 ## API endpoint inventory
 
@@ -96,27 +97,31 @@ Entities: `users`, `vehicles`, `rides`, and `payments`. User accounts carry a pa
 
 ## Postman
 
-Import `Transportayo.postman_collection.json` and `Transportayo.postman_environment.json`, select the local environment, and register demo-only `example.test` accounts. Driver registration requires `licenseNumber`. The login request stores a passenger token. Set `driverToken` and `adminToken` manually using separately logged in role accounts before calling driver/admin routes. The collection covers all 27 API method/route pairs plus a second registration example; token and admin actions need separate role tokens.
+Use the Postman `Transportayo` collection folder and `Transportayo Local Template` environment. The collection is organized as Postman request YAML files in `Transportayo/`; the environment is `Transportayo Local Template.environment.yaml`. See `docs/POSTMAN_DEMO_GUIDE.md` for the role logins and tested request order. Login requests save passenger, driver, and admin tokens automatically.
+
+## Postman demo accounts and walkthrough
+
+The active local Postman environment and role-based request folders are ready. See [`docs/POSTMAN_DEMO_GUIDE.md`](docs/POSTMAN_DEMO_GUIDE.md) for sample passenger, driver, and admin logins and the safe order for the CRUD and ride/payment demo. The admin sample is created locally with `npm run seed:demo`; public admin registration remains disabled.
 
 ## Tests and current verification
 
-`npm run build`, `npm test` (2 unit tests), `npm run test:e2e` (3 HTTP tests using a mocked service), and `npm run lint` passed. Startup with MySQL connected and the API docs returned HTTP 200; a protected route without a JWT returned HTTP 401. The local database already has domain tables, so migration execution and database-backed CRUD/lifecycle checks remain unverified. Use a dedicated development database for those checks. The Postman collection and SQL import were not run.
+`npm run build`, `npm test` (2 unit tests), `npm run test:e2e` (3 HTTP tests using a mocked service), and `npm run lint` passed. Startup with MySQL connected and the API docs returned HTTP 200; a protected route without a JWT returned HTTP 401. Direct HTTP checks also passed for demo logins, driver vehicle CRUD, admin user CRUD, ride request/fare/accept/start/complete, payment, and admin ride cleanup. The local database already has domain tables, so migration execution and SQL import remain unverified. Postman itself was not launched; the same HTTP flows were exercised directly.
 
 ## Directory map
 
 ```text
 src/                 NestJS controllers, service, entities, auth, DTOs
 src/migrations/      TypeORM migration
-docs/                API, report, presentation, demo script, compliance checklist
+Transportayo/        Postman collection and role-specific request YAML files
+docs/                API, report, presentation, demo script, Postman guide
 transportayo.sql     Schema export
-Transportayo.postman_collection.json
-Transportayo.postman_environment.json
 ```
 
 ## Limitations
 
 - The repository started empty; there is no existing legacy application to preserve.
 - Fare calculation is not automatic; an administrator sets fare before acceptance. Payment is a ledger prototype and does not charge an external gateway. Maps/geocoding, notifications, and live location are outside this prototype.
-- Admin creation requires controlled database provisioning; no seed admin password is committed.
+- Public admin creation is disabled; `npm run seed:demo` creates only a fake local example account and refuses to run in production.
 - A running configured MySQL instance is required before startup, API, and database behavior can be verified.
 - Business rules are a reasonable prototype definition because the source repo and scans provide no searchable schema/lifecycle text.
+

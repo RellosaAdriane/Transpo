@@ -14,6 +14,8 @@ Date: 2026-11-27 (Asia/Manila)
 - `GET http://localhost:3001/api/docs`: HTTP 200.
 - `GET http://localhost:3001/api/auth/profile` without a token: HTTP 401.
 - Read-only `SHOW TABLES IN transportayo`: `users`, `vehicles`, `rides`, and `payments` exist.
+- Direct HTTP demo flow returned the expected status codes for passenger/driver/admin login, driver vehicle create/read/update/delete, admin user create/read/update/delete, driver availability, ride request/fare/accept/start/complete, passenger payment creation, admin payment status update, and admin deletion of a separate pending ride. `POST /rides/:id/accept` returned 201 (Nest POST default), and the Postman request was corrected to expect 201.
+- Demo accounts created locally: passenger and driver via `/api/auth/register`, administrator via the `seed:demo` script. Credentials are fake `example.test` demo values documented in `POSTMAN_DEMO_GUIDE.md`.
 
 ## Not executed / blocked
 

@@ -12,7 +12,7 @@
 | At least 20 distinct API routes | Implemented | 27 method/route pairs; `docs/API_INVENTORY.md` |
 | Migration execution and database persistence | Blocked / pending | Existing tables found; migration not run to avoid modifying unknown existing data |
 | SQL export | Implemented, not imported | `transportayo.sql`; schema only, no demo accounts |
-| Postman collection and environment | Implemented, not run | Root JSON files; requires role tokens and DB |
+| Postman collection and environment | Implemented, HTTP flow verified | `Transportayo/` request YAML and `Transportayo Local Template.environment.yaml`; Postman desktop runner itself not executed |
 | README, ignore rules, env template | Implemented | Root files |
 | Tests and endpoint verification | Partial | Build, 2 unit tests, and 3 mocked HTTP tests passed; DB-backed endpoints blocked, see `docs/TESTING_REPORT.md` |
 | Technical report, diagrams, presentation, demo script | Implemented as source | `docs/` markdown; PDF export not generated |

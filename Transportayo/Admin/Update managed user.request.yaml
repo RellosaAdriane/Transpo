@@ -1,0 +1,14 @@
+$kind: http-request
+url: '{{baseUrl}}/api/users/{{managedUserId}}'
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: json
+  content: "{\n  \"name\": \"Admin Updated User\"\n}"
+scripts:
+- type: afterResponse
+  code: pm.test('expected status', () => pm.response.to.have.status(200));
+  language: text/javascript
+order: 4000

@@ -16,6 +16,7 @@
     "start:prod": "node dist/main",
     "migration:run": "npm run build && typeorm migration:run -d dist/data-source.js",
     "migration:revert": "npm run build && typeorm migration:revert -d dist/data-source.js",
+    "seed:demo": "npm run build && node dist/seed-demo.js",
     "lint": "oxlint --type-aware src/ test/",
     "test": "vitest run",
     "test:watch": "vitest",

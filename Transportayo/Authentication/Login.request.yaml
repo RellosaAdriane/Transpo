@@ -1,0 +1,18 @@
+$kind: http-request
+url: '{{baseUrl}}/api/auth/login'
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"email\": \"{{passengerEmail}}\",\n  \"password\": \"{{demoPassword}}\"\
+    \n}"
+scripts:
+- type: afterResponse
+  code: 'pm.test(''login succeeded'', () => pm.response.to.have.status(200));
+
+    pm.environment.set(''token'', pm.response.json().access_token);
+
+    pm.environment.set(''passengerId'', pm.response.json().user.id);'
+  language: text/javascript
+order: 3000

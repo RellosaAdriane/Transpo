@@ -21,7 +21,7 @@ There are 27 implemented method/route pairs. All routes use `/api` prefix. Beare
 | 15 | GET `/api/rides` | Rides | List visible rides | Authenticated | — | 200 array |
 | 16 | GET `/api/rides/history` | Rides | Read own ride history | Authenticated | — | 200 array |
 | 17 | GET `/api/rides/:id` | Rides | Read ride | Participant/admin | `id` | 200 ride |
-| 18 | POST `/api/rides/:id/accept` | Rides | Driver accepts requested ride | Available driver | `id` | 200 ride; 409 on race/state conflict |
+| 18 | POST `/api/rides/:id/accept` | Rides | Driver accepts requested ride | Available driver | `id` | 201 ride; 409 on race/state conflict |
 | 19 | PATCH `/api/rides/:id/status` | Rides | Cancel, start, or complete | Participant/admin with state rules | `id`; `{status}` | 200 ride; 409 invalid transition |
 | 20 | DELETE `/api/rides/:id` | Rides | Delete inactive ride | Admin | `id` | 204; 409 active ride |
 | 21 | PATCH `/api/drivers/availability` | Drivers | Set availability | Driver | `{available}` | 200 user; 409 active ride prevents offline |
@@ -33,3 +33,4 @@ There are 27 implemented method/route pairs. All routes use `/api` prefix. Beare
 | 27 | DELETE `/api/payments/:id` | Payments | Delete pending/failed payment | Admin | `id` | 204; 409 paid/refunded payment retained |
 
 Common errors: 400 DTO validation, 401 missing/invalid/expired JWT, 403 role or ownership failure, 404 missing row, 409 unique/business conflict. Unexpected errors use Nest defaults. Expected status descriptions are implementation intent and must be verified against a live database before academic submission.
+

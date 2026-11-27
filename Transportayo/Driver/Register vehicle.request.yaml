@@ -1,0 +1,17 @@
+$kind: http-request
+url: '{{baseUrl}}/api/vehicles'
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{driverToken}}
+body:
+  type: json
+  content: "{\n  \"plate\": \"DEMO-002\",\n  \"make\": \"Toyota\",\n  \"model\": \"\
+    Vios\",\n  \"year\": 2022\n}"
+scripts:
+- type: afterResponse
+  code: 'pm.test(''expected status'', () => pm.response.to.have.status(201));
+
+    pm.environment.set(''vehicleId'', pm.response.json().id);'
+  language: text/javascript
+order: 1000

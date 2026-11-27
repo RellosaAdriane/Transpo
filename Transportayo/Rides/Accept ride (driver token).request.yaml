@@ -1,0 +1,10 @@
+$kind: http-request
+url: '{{baseUrl}}/api/rides/{{rideId}}/accept'
+method: POST
+headers:
+  Authorization: Bearer {{driverToken}}
+scripts:
+- type: afterResponse
+  code: pm.test('expected status', () => pm.response.to.have.status(201));
+  language: text/javascript
+order: 5000

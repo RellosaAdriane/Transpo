@@ -1,0 +1,18 @@
+$kind: http-request
+url: '{{baseUrl}}/api/auth/login'
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\
+    \n}"
+scripts:
+- type: afterResponse
+  code: 'pm.test(''expected status'', () => pm.response.to.have.status(200));
+
+    pm.environment.set(''adminToken'', pm.response.json().access_token);
+
+    pm.environment.set(''adminUserId'', pm.response.json().user.id);'
+  language: text/javascript
+order: 6000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: '{{baseUrl}}/api/rides'
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: "{\n  \"pickup\": \"Campus Gate\",\n  \"destination\": \"City Center\"\n\
+    }"
+scripts:
+- type: afterResponse
+  code: 'pm.test(''expected status'', () => pm.response.to.have.status(201));
+
+    if(pm.response.code===201){pm.environment.set(''rideId'',pm.response.json().id)}'
+  language: text/javascript
+order: 1000

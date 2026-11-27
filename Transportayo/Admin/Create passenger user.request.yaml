@@ -1,0 +1,17 @@
+$kind: http-request
+url: '{{baseUrl}}/api/users'
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: json
+  content: "{\n  \"name\": \"Admin Created User\",\n  \"email\": \"{{newUserEmail}}\"\
+    ,\n  \"password\": \"DemoPass123!\",\n  \"role\": \"passenger\"\n}"
+scripts:
+- type: afterResponse
+  code: 'pm.test(''expected status'', () => pm.response.to.have.status(201));
+
+    pm.environment.set(''managedUserId'', pm.response.json().id);'
+  language: text/javascript
+order: 1000
